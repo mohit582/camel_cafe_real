@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@200..800&family=JetBrains+Mono:wght@100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-bg: #FDFBF7;
+  --color-brand-text: #3E2723;
+  --color-brand-accent: #D4A373;
+  --color-brand-accent-hover: #c39262;
+  --color-brand-muted: #7D6B5D;
+  --color-brand-light: #F9F4EE;
+  --color-brand-border: #EAD7C3;
+  --color-brand-dark: #3E2723;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-text);
+  }
+}
+
+/* Custom smooth transition style for hover cards */
+.hover-card-trigger {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- 3D UTILITIES --- */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.perspective-2000 {
+  perspective: 2000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(3deg);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(12px) rotate(-4deg);
+  }
+}
+
+@keyframes spin-3d {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 7s ease-in-out infinite;
+}
+
+.shadow-3d {
+  box-shadow: 
+    0 10px 30px -10px rgba(62, 39, 35, 0.2), 
+    0 1px 3px rgba(62, 39, 35, 0.05),
+    0 20px 40px -20px rgba(212, 163, 115, 0.15);
+}
+
+.shadow-3d-glow {
+  box-shadow: 
+    0 0 25px rgba(212, 163, 115, 0.45),
+    0 15px 35px -5px rgba(62, 39, 35, 0.25);
+}
+
+.animate-spin-3d {
+  animation: spin-3d 6s linear infinite;
+}
+
+/* 3D Coffee Cup and Pouring Animations */
+@keyframes steam-rise {
+  0% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+    opacity: 0;
+    filter: blur(1px);
+  }
+  15% {
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-50px) scaleX(1.3) scaleY(0.8);
+    opacity: 0.3;
+    filter: blur(2px);
+  }
+  100% {
+    transform: translateY(-110px) scaleX(0.7) scaleY(1.4);
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+.animate-steam-1 {
+  animation: steam-rise 3.2s ease-in-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steam-rise 3.2s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.animate-steam-3 {
+  animation: steam-rise 3.8s ease-in-out infinite;
+  animation-delay: 1.9s;
+}
+
+@keyframes coffee-ripple {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(1.5px) scaleY(0.96);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.animate-ripple {
+  animation: coffee-ripple 2s ease-in-out infinite;
+}
+
+@keyframes splash-drip {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(var(--tw-drip-x, 15px), var(--tw-drip-y, -25px)) scale(0.2);
+    opacity: 0;
+  }
+}
+
+.animate-splash-drip {
+  animation: splash-drip 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
